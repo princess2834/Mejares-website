@@ -34,3 +34,23 @@ contactForm.addEventListener("invalid", function() {
     formMessage.textContent = "Please complete all fields.";
     formMessage.style.color = "red";
 }, true);
+
+const menuToggle = window.document.getElementById("menu-toggle");
+
+const navLinks = window.document.querySelectorAll(".nav-links a");
+
+if (menuToggle) {
+
+    navLinks.forEach(function(link) {
+
+        link.addEventListener("click", function() {
+
+            menuToggle.checked = false;
+
+        });
+
+    });
+
+}
+
+
