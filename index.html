@@ -183,7 +183,7 @@
                 </div>
             </div>
 
-            <form class="contact-form" action="#" method="get">
+            <form class="contact-form" id="contact-form">
                 <label for="name">Your name</label>
                 <input id="name" name="name" type="text" placeholder="Enter your name" required>
                 <label for="email">Email or contact number</label>
@@ -192,6 +192,8 @@
                 <textarea id="message" name="message" rows="4" placeholder="Tell us what you need..."
                     required></textarea>
                 <button class="button" type="submit">Send Inquiry <span>→</span></button>
+                
+                <p id="form-message" role="status" aria-live="polite"></p>
             </form>
         </section>
     </main>
@@ -206,6 +208,8 @@
             <p>Developed by Princess Joy H. Mejares</p>
         </div>
     </footer>
+
+    <script src="js/script.js"></script>
 </body>
 
 </html>
