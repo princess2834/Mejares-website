@@ -718,6 +718,11 @@ h2 {
     border-radius: 12px;
 }
 
+/* Hide checkout form until needed */
+#checkoutForm[hidden] {
+    display:none !important;
+}
+
 #checkoutForm h2,
 #checkoutForm p {
     width: 100%;
