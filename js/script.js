@@ -33,6 +33,7 @@ if (contactForm && formMessage) {
     }, true);
 }
 
+//Mobile Navigation//
 const menuToggle = window.document.getElementById("menu-toggle");
 
 const navLinks = window.document.querySelectorAll(".nav-links a");
@@ -51,135 +52,331 @@ if (menuToggle) {
 
 }
 
-let selectedProduct = null;
+// SEE MORE / SEE LESS BUTTON
+const seeMoreBtn = document.getElementById("seeMoreBtn");
+const extraProducts = document.querySelectorAll(".extra-product");
 
-const checkoutModal = document.createElement("div");
+if (seeMoreBtn) {
+    seeMoreBtn.addEventListener("click", function () {
+        const isExpanded =
+            seeMoreBtn.textContent.trim() === "See More";
 
-checkoutModal.className = "checkout-modal";
-checkoutModal.hidden = true;
+        extraProducts.forEach(function (product) {
+            product.classList.toggle("show", isExpanded);
+        });
 
-checkoutModal.innerHTML = `
-    <div class="checkout-box">
-
-        <button type="button" id="close-checkout"
-            class="close-checkout">×</button>
-
-        <h2>Checkout</h2>
-        <p>Complete your order details.</p>
-
-        <form id="buy-now-form">
-
-            <h3 id="checkout-name"></h3>
-            <p id="checkout-price"></p>
-
-            <label>Quantity</label>
-            <input type="number" id="checkout-quantity"
-                min="1" value="1" required>
-
-            <p>Total: <strong id="checkout-total"></strong></p>
-
-            <label>Your Name</label>
-            <input type="text" id="customer-name"
-                required placeholder="Enter your name">
-
-            <label>Contact Number</label>
-            <input type="tel" id="customer-contact"
-                required placeholder="Enter your contact number">
-
-            <label>Delivery Address</label>
-            <textarea id="customer-address"
-                required placeholder="Enter your complete address"></textarea>
-
-            <button type="submit" class="checkout-submit">
-                Place Order
-            </button>
-
-        </form>
-    </div>
-`;
-
-document.body.appendChild(checkoutModal);
-
-// Get checkout elements
-const checkoutName = checkoutModal.querySelector("#checkout-name");
-const checkoutPrice = checkoutModal.querySelector("#checkout-price");
-const checkoutQuantity = checkoutModal.querySelector("#checkout-quantity");
-const checkoutTotal = checkoutModal.querySelector("#checkout-total");
-const buyNowForm = checkoutModal.querySelector("#buy-now-form");
-
-// Buy Now buttons
-const buyNowButtons = document.querySelectorAll(".buy-now");
-
-buyNowButtons.forEach(function(button) {
-
-    button.addEventListener("click", function() {
-
-        selectedProduct = {
-            name: button.dataset.name,
-            price: Number(button.dataset.price)
-        };
-
-        checkoutName.textContent = selectedProduct.name;
-
-        checkoutPrice.textContent =
-            "Price: ₱" + selectedProduct.price.toFixed(2);
-
-        checkoutQuantity.value = 1;
-
-        checkoutTotal.textContent =
-            "₱" + selectedProduct.price.toFixed(2);
-
-        checkoutModal.hidden = false;
-        checkoutModal.style.display = "flex";
-
+        seeMoreBtn.textContent = isExpanded ? "See Less" : "See More";
     });
+}
 
+// SWEET BAKERY SHOPPING CART
+
+let cart = [];
+
+const cartSection = document.getElementById("cartSection");
+const cartItems = document.getElementById("cartItems");
+const cartTotal = document.getElementById("cartTotal");
+const checkoutBtn = document.getElementById("checkoutBtn");
+const checkoutForm = document.getElementById("checkoutForm");
+const thankYouMessage = document.getElementById("thankYouMessage");
+
+const finalOrderSummary = document.getElementById("finalOrderSummary");
+const finalTotal = document.getElementById("finalTotal");
+
+const customerFields = document.getElementById("customerFields");
+const customerInfoMessage = document.getElementById("customerInfoMessage");
+const editCustomerBtn = document.getElementById("editCustomerBtn");
+
+const customerName = document.getElementById("customerName");
+const customerAddress = document.getElementById("customerAddress");
+const customerPhone = document.getElementById("customerPhone");
+
+const newOrderBtn = document.getElementById("newOrderBtn");
+
+let savedCustomer = JSON.parse(
+    sessionStorage.getItem("bakeryCustomer") || "null"
+);
+
+// PRODUCT SELECTION POPUP
+
+let selectedProduct = null;
+let selectedQuantity = 1;
+
+const productModal = document.getElementById("productModal");
+const closeProductModal = document.getElementById("closeProductModal");
+const modalProductImage = document.getElementById("modalProductImage");
+const modalProductName = document.getElementById("modalProductName");
+const modalProductPrice = document.getElementById("modalProductPrice");
+const modalQuantity = document.getElementById("modalQuantity");
+
+const modalMinus = document.getElementById("modalMinus");
+const modalPlus = document.getElementById("modalPlus");
+const confirmBuyNow = document.getElementById("confirmBuyNow");
+
+// OPEN PRODUCT POPUP
+document.addEventListener("click", function (event) {
+    const button = event.target.closest(".buy-now");
+
+    if (!button) return;
+
+    const productCard = button.closest(".product-card");
+    const image = productCard.querySelector("img");
+
+    selectedProduct = {
+        name: button.dataset.name,
+        price: Number(button.dataset.price),
+        image: image.src
+    };
+
+    selectedQuantity = 1;
+
+    modalProductImage.src = selectedProduct.image;
+    modalProductName.textContent = selectedProduct.name;
+    modalProductPrice.textContent =
+        "₱" + selectedProduct.price.toFixed(2);
+
+    modalQuantity.textContent = selectedQuantity;
+
+    productModal.hidden = false;
 });
 
-checkoutQuantity.addEventListener("input", function() {
+// CLOSE POPUP
+closeProductModal.addEventListener("click", function () {
+    productModal.hidden = true;
+});
 
-    let quantity = Number(checkoutQuantity.value);
+// DECREASE QUANTITY
+modalMinus.addEventListener("click", function () {
+    if (selectedQuantity > 1) {
+        selectedQuantity--;
+        modalQuantity.textContent = selectedQuantity;
+    }
+});
 
-    if (quantity < 1 || !Number.isInteger(quantity)) {
-        checkoutTotal.textContent = "Invalid quantity";
+// INCREASE QUANTITY
+modalPlus.addEventListener("click", function () {
+    selectedQuantity++;
+    modalQuantity.textContent = selectedQuantity;
+});
+
+// CONFIRM BUY NOW
+confirmBuyNow.addEventListener("click", function () {
+    if (!selectedProduct) return;
+
+    const existingProduct = cart.find(function (item) {
+        return item.name === selectedProduct.name;
+    });
+
+    if (existingProduct) {
+        existingProduct.quantity += selectedQuantity;
+    } else {
+        cart.push({
+            name: selectedProduct.name,
+            price: selectedProduct.price,
+            quantity: selectedQuantity
+        });
+    }
+
+    productModal.hidden = true;
+
+    cartSection.hidden = false;
+    cartItems.hidden = false;
+    checkoutForm.hidden = true;
+    thankYouMessage.hidden = true;
+    document.querySelector(".cart-total").hidden = false;
+
+    renderCart();
+    cartSection.scrollIntoView({ behavior: "smooth" });
+
+    selectedProduct = null;
+});
+
+// DISPLAY CART
+function renderCart() {
+    cartItems.innerHTML = "";
+
+    cart.forEach(function (item, index) {
+        const product = document.createElement("div");
+        product.className = "cart-item";
+
+        const name = document.createElement("h3");
+        name.textContent = item.name;
+
+        const price = document.createElement("p");
+        price.textContent = "Price: ₱" + item.price.toFixed(2);
+
+        const controls = document.createElement("div");
+        controls.className = "quantity-controls";
+
+        const minus = document.createElement("button");
+        minus.type = "button";
+        minus.textContent = "-";
+        minus.addEventListener("click", function () {
+            changeQuantity(index, -1);
+        });
+
+        const quantity = document.createElement("span");
+        quantity.textContent = item.quantity;
+
+        const plus = document.createElement("button");
+        plus.type = "button";
+        plus.textContent = "+";
+        plus.addEventListener("click", function () {
+            changeQuantity(index, 1);
+        });
+
+        controls.append(minus, quantity, plus);
+
+        const subtotal = document.createElement("p");
+        subtotal.textContent =
+            "Subtotal: ₱" + (item.price * item.quantity).toFixed(2);
+
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.className = "remove-item";
+        remove.textContent = "Remove";
+        remove.addEventListener("click", function () {
+            removeProduct(index);
+        });
+
+        product.append(name, price, controls, subtotal, remove);
+        cartItems.appendChild(product);
+    });
+
+    const total = cart.reduce(function (sum, item) {
+        return sum + item.price * item.quantity;
+    }, 0);
+
+    cartTotal.textContent = "₱" + total.toFixed(2);
+}
+
+// CHANGE QUANTITY
+function changeQuantity(index, amount) {
+    cart[index].quantity += amount;
+
+    if (cart[index].quantity <= 0) {
+        cart.splice(index, 1);
+    }
+
+    renderCart();
+}
+
+// REMOVE PRODUCT
+function removeProduct(index) {
+    cart.splice(index, 1);
+    renderCart();
+}
+
+// PROCEED TO CHECKOUT
+checkoutBtn.addEventListener("click", function () {
+    if (cart.length === 0) {
+        alert("Please select at least one product.");
         return;
     }
 
-    checkoutTotal.textContent =
-        "₱" + (selectedProduct.price * quantity).toFixed(2);
+    checkoutForm.hidden = false;
 
+    if (savedCustomer) {
+        customerName.value = savedCustomer.name;
+        customerAddress.value = savedCustomer.address;
+        customerPhone.value = savedCustomer.phone;
+
+        customerFields.hidden = true;
+        customerInfoMessage.textContent =
+            "Using your saved customer information.";
+
+        editCustomerBtn.hidden = false;
+    } else {
+        customerFields.hidden = false;
+        customerInfoMessage.textContent =
+            "Please enter your information.";
+
+        editCustomerBtn.hidden = true;
+    }
+
+    checkoutForm.scrollIntoView({ behavior: "smooth" });
 });
 
-// Close checkout button
-const closeCheckout = checkoutModal.querySelector("#close-checkout");
-
-closeCheckout.addEventListener("click", function(event) {
-    event.preventDefault();
-
-    checkoutModal.hidden = true;
-    checkoutModal.style.display = "none";
+// EDIT CUSTOMER INFORMATION
+editCustomerBtn.addEventListener("click", function () {
+    customerFields.hidden = false;
+    customerInfoMessage.textContent = "Update your information.";
+    editCustomerBtn.hidden = true;
 });
 
-
-// Place order
-buyNowForm.addEventListener("submit", function(event) {
-
+// PLACE ORDER
+checkoutForm.addEventListener("submit", function (event) {
     event.preventDefault();
 
-    if (!selectedProduct) return;
+    if (
+        !customerName.value.trim() ||
+        !customerAddress.value.trim() ||
+        !customerPhone.value.trim()
+    ) {
+        alert("Please complete your customer information.");
+        return;
+    }
 
-    const quantity = Math.max(1, Number(checkoutQuantity.value) || 1);
+    savedCustomer = {
+        name: customerName.value.trim(),
+        address: customerAddress.value.trim(),
+        phone: customerPhone.value.trim()
+    };
 
-    alert(
-        "Thank you for your order!\n\n" +
-        "Product: " + selectedProduct.name + "\n" +
-        "Quantity: " + quantity + "\n" +
-        "Total: ₱" + (selectedProduct.price * quantity).toFixed(2)
+    sessionStorage.setItem(
+        "bakeryCustomer",
+        JSON.stringify(savedCustomer)
     );
 
-    checkoutModal.hidden = true;
-    buyNowForm.reset();
+    const total = cart.reduce(function (sum, item) {
+        return sum + item.price * item.quantity;
+    }, 0);
 
+    finalOrderSummary.innerHTML = "";
+
+    const details = [
+        "Customer: " + savedCustomer.name,
+        "Address: " + savedCustomer.address,
+        "Contact: " + savedCustomer.phone
+    ];
+
+    details.forEach(function (detail) {
+        const paragraph = document.createElement("p");
+        paragraph.textContent = detail;
+        finalOrderSummary.appendChild(paragraph);
+    });
+
+    cart.forEach(function (item) {
+        const paragraph = document.createElement("p");
+        paragraph.textContent =
+            item.name + " × " + item.quantity +
+            " — ₱" + (item.price * item.quantity).toFixed(2);
+
+        finalOrderSummary.appendChild(paragraph);
+    });
+
+    finalTotal.textContent = "₱" + total.toFixed(2);
+
+    cart = [];
+    renderCart();
+
+    checkoutForm.hidden = true;
+    cartItems.hidden = true;
+    document.querySelector(".cart-total").hidden = true;
+    thankYouMessage.hidden = false;
+
+    thankYouMessage.scrollIntoView({ behavior: "smooth" });
 });
 
+// ORDER MORE PRODUCTS
+newOrderBtn.addEventListener("click", function () {
+    cart = [];
 
+    cartItems.hidden = false;
+    document.querySelector(".cart-total").hidden = false;
+    checkoutForm.hidden = true;
+    thankYouMessage.hidden = true;
+
+    renderCart();
+    cartSection.scrollIntoView({ behavior: "smooth" });
+});

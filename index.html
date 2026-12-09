@@ -15,6 +15,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="data:,">
+    
 </head>
 
 <body>
@@ -83,9 +85,7 @@
 
                             <strong>₱45</strong>
 
-                            <button type="button" class="buy-now"
-                                data-name="Butter Croissant"
-                                data-price="45">
+                            <button type="button" class="buy-now" data-name="Butter Croissant" data-price="45">
                                 Buy Now
                             </button>
 
@@ -102,9 +102,7 @@
                             </div>
 
                             <strong>₱85</strong>
-                            <button type="button" class="buy-now"
-                                data-name="Classic Slice Cake"
-                                data-price="85">
+                            <button type="button" class="buy-now" data-name="Classic Slice Cake" data-price="85">
                                 Buy Now
                             </button>
 
@@ -121,9 +119,7 @@
                             </div>
 
                             <strong>₱35</strong>
-                            <button type="button" class="buy-now"
-                                data-name="Chocolate Cookies"
-                                data-price="35">
+                            <button type="button" class="buy-now" data-name="Chocolate Cookies" data-price="35">
                                 Buy Now
                             </button>
 
@@ -140,15 +136,201 @@
                             </div>
 
                             <strong>₱50</strong>
-                            <button type="button" class="buy-now"
-                                 data-name="Vanilla Cupcake"
-                                 data-price="50">
-                                 Buy Now
+                            <button type="button" class="buy-now" data-name="Vanilla Cupcake" data-price="50">
+                                Buy Now
                             </button>
                         </div>
                     </article>
+
+
+                    <!-- Chocolate Brownies -->
+                    <article class="product-card extra-product">
+                        <img src="https://images.unsplash.com/photo-1461009312844-e80697a81cc7?auto=format&fit=crop&w=900&q=85"
+                            alt="Chocolate brownies">
+
+                        <div class="product-info">
+                            <div>
+                                <h3>Chocolate Brownies</h3>
+                                <p>Rich and fudgy chocolate brownies.</p>
+                            </div>
+
+                            <strong>₱75</strong>
+                            <button type="button" class="buy-now" data-name="Chocolate Brownies" d ata-price="75">
+                                Buy Now
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Strawberry Donuts -->
+                    <article class="product-card extra-product">
+                        <img src="https://images.unsplash.com/photo-1533910534207-90f31029a78e?auto=format&fit=crop&w=900&q=85"
+                            alt="Strawberry donuts">
+
+                        <div class="product-info">
+                            <div>
+                                <h3>Strawberry Donuts</h3>
+                                <p>Soft donuts topped with strawberry glaze.</p>
+                            </div>
+
+                            <strong>₱55</strong>
+                            <button type="button" class="buy-now" data-name="Strawberry Donuts" data-price="55">
+                                Buy Now
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Blueberry Muffins -->
+                    <article class="product-card extra-product">
+                        <img src="https://images.unsplash.com/photo-1722251172860-39856cdd3bcd?auto=format&fit=crop&w=900&q=85"
+                            alt="Blueberry muffins">
+
+                        <div class="product-info">
+                            <div>
+                                <h3>Blueberry Muffins</h3>
+                                <p>Soft muffins filled with fresh blueberries.</p>
+                            </div>
+
+                            <strong>₱65</strong>
+                            <button type="button" class="buy-now" data-name="Blueberry Muffins" data-price="65">
+                                Buy Now
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Red Velvet Cupcakes -->
+                    <article class="product-card extra-product">
+                        <img src="https://images.unsplash.com/photo-1642647369793-1cccf9aa1153?auto=format&fit=crop&w=900&q=85"
+                            alt="Red velvet cupcakes">
+
+                        <div class="product-info">
+                            <div>
+                                <h3>Red Velvet Cupcakes</h3>
+                                <p>Moist cupcakes with creamy frosting.</p>
+                            </div>
+
+                            <strong>₱70</strong>
+                            <button type="button" class="buy-now" data-name="Red Velvet Cupcakes" data-price="70">
+                                Buy Now
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Apple Pie -->
+                    <article class="product-card extra-product">
+                        <img src="https://images.unsplash.com/photo-1535920527002-b35e96722eb9?auto=format&fit=crop&w=900&q=85"
+                            alt="Apple pie">
+
+                        <div class="product-info">
+                            <div>
+                                <h3>Apple Pie</h3>
+                                <p>Sweet apple filling in a flaky crust.</p>
+                            </div>
+
+                            <strong>₱95</strong>
+                            <button type="button" class="buy-now" data-name="Apple Pie" data-price="95">
+                                Buy Now
+                            </button>
+                        </div>
+                    </article>
+
                 </div>
-                
+                <button type="button" id="seeMoreBtn" class="see-more-btn">
+                    See More
+                </button>
+
+        </section>
+
+        <!-- PRODUCT SELECTION POPUP -->
+        <div id="productModal" class="product-modal" hidden>
+            <div class="product-modal-box">
+
+                <button type="button" id="closeProductModal" class="close-modal">
+                    &times;
+                </button>
+
+                <img id="modalProductImage" src="" alt="Selected product">
+
+                <h2 id="modalProductName"></h2>
+
+                <h3 id="modalProductPrice"></h3>
+
+                <div class="modal-quantity">
+                    <label>Quantity</label>
+
+                    <div class="quantity-controls">
+                        <button type="button" id="modalMinus">−</button>
+                        <span id="modalQuantity">1</span>
+                        <button type="button" id="modalPlus">+</button>
+                    </div>
+                </div>
+
+                <button type="button" id="confirmBuyNow">
+                    Buy Now
+                </button>
+
+            </div>
+        </div>
+
+        <!-- SHOPPING CART SECTION -->
+        <section class="cart-section section" id="cartSection" hidden>
+            <div class="container">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">YOUR ORDER</p>
+                        <h2>Shopping Cart</h2>
+                        <p>Review your selected bakery treats.</p>
+                    </div>
+                </div>
+
+                <div id="cartItems"></div>
+
+                <div class="cart-total">
+                    <h3>Total Amount: <span id="cartTotal">₱0</span></h3>
+                    <button type="button" id="checkoutBtn">
+                        Proceed to Checkout
+                    </button>
+                </div>
+
+                <!-- CHECKOUT FORM -->
+                <form id="checkoutForm" hidden>
+                    <h2>Customer Information</h2>
+                    <p id="customerInfoMessage">
+                        Please enter your information.
+                    </p>
+
+                    <div id="customerFields">
+                        <label for="customerName">Full Name</label>
+                        <input type="text" id="customerName" placeholder="Enter your full name" required>
+
+                        <label for="customerAddress">Address</label>
+                        <textarea id="customerAddress" placeholder="Enter your complete address" required></textarea>
+
+                        <label for="customerPhone">Contact Number</label>
+                        <input type="tel" id="customerPhone" placeholder="Enter your contact number" required>
+                    </div>
+
+                    <button type="button" id="editCustomerBtn" hidden>
+                        Edit Information
+                    </button>
+
+                    <button type="submit" id="placeOrderBtn">
+                        Place Order
+                    </button>
+                </form>
+
+                <!-- ORDER SUCCESS MESSAGE -->
+                <div id="thankYouMessage" hidden>
+                    <h2>Thank You for Your Order!</h2>
+                    <p>Your order has been placed successfully.</p>
+
+                    <div id="finalOrderSummary"></div>
+
+                    <h3>Total Amount: <span id="finalTotal">₱0</span></h3>
+
+                    <button type="button" id="newOrderBtn">
+                        Order More Products
+                    </button>
+                </div>
             </div>
         </section>
 
@@ -164,13 +346,27 @@
             </div>
 
             <div class="gallery-grid">
-                <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1000&q=85"
-                    alt="Fresh artisan bread">
-                <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=1000&q=85"
-                    alt="Fresh fruit-topped cake">
-                <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=1000&q=85"
-                    alt="Freshly baked cookies">
+
+                <figure class="gallery-item">
+                    <img src="https://unsplash.com/photos/FJyjcrEBsMo/download?force=true&w=1000"
+                        alt="Fresh Artisan Bread">
+                    <figcaption>Freshly Baked Bread</figcaption>
+                </figure>
+
+                <figure class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=1000&q=85"
+                        alt="Fresh fruit-topped cake">
+                    <figcaption>Berry Cream Cake</figcaption>
+                </figure>
+
+                <figure class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=1000&q=85"
+                        alt="Freshly baked cookies">
+                    <figcaption>Chocolate Chip Cookies</figcaption>
+                </figure>
+
             </div>
+
         </section>
 
         <!-- About Section -->
