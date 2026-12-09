@@ -604,7 +604,7 @@ h2 {
     transform: translateY(-2px);
 }
 
-media (max-width: 480px) {
+@media (max-width: 480px) {
     .product-card img {
         height: 150px;
     }
